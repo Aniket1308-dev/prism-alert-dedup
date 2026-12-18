@@ -1,0 +1,43 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Unit tests and quality gate
+        run: pytest -q
+      - name: Evaluation report
+        run: python -m prism_dedup.demo > /dev/null
+      - uses: actions/upload-artifact@v4
+        if: matrix.python-version == '3.12'
+        with:
+          name: evaluation
+          path: results/evaluation.json
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t prism-alert-dedup:ci .
+      - name: Smoke test the container
+        run: |
+          docker run -d --name svc -p 8000:8000 prism-alert-dedup:ci
+          for i in $(seq 1 20); do curl -fs localhost:8000/health && break || sleep 1; done
+          curl -fs "localhost:8000/v1/demo?seed=7" | python3 -c "import json,sys; d=json.load(sys.stdin); assert d['service']['precision'] >= 0.99"
+          docker logs svc
+          docker rm -f svc

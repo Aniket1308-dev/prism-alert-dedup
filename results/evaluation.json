@@ -1,0 +1,150 @@
+{
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "baseline": {
+    "precision": {
+      "mean": 0.434,
+      "min": 0.344,
+      "max": 0.562
+    },
+    "recall": {
+      "mean": 0.072,
+      "min": 0.04,
+      "max": 0.101
+    },
+    "f1": {
+      "mean": 0.123,
+      "min": 0.071,
+      "max": 0.171
+    },
+    "false_merged_events": {
+      "mean": 9.6,
+      "min": 5,
+      "max": 12
+    },
+    "predicted_events": {
+      "mean": 182.3,
+      "min": 174,
+      "max": 190
+    }
+  },
+  "service": {
+    "precision": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "recall": {
+      "mean": 0.549,
+      "min": 0.511,
+      "max": 0.592
+    },
+    "f1": {
+      "mean": 0.709,
+      "min": 0.677,
+      "max": 0.743
+    },
+    "false_merged_events": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+    },
+    "predicted_events": {
+      "mean": 132.3,
+      "min": 127,
+      "max": 140
+    }
+  },
+  "service_easy_only": {
+    "precision": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "recall": {
+      "mean": 0.951,
+      "min": 0.898,
+      "max": 1.0
+    },
+    "f1": {
+      "mean": 0.975,
+      "min": 0.946,
+      "max": 1.0
+    },
+    "false_merged_events": {
+      "mean": 0,
+      "min": 0,
+      "max": 0
+    },
+    "predicted_events": {
+      "mean": 132.3,
+      "min": 127,
+      "max": 140
+    }
+  },
+  "true_events": 89,
+  "alerts": 205,
+  "recall_by_type": {
+    "rating_change": {
+      "mean": 0.525,
+      "min": 0.417,
+      "max": 0.667
+    },
+    "dividend": {
+      "mean": 0.568,
+      "min": 0.385,
+      "max": 0.714
+    },
+    "bulk_deal": {
+      "mean": 0.522,
+      "min": 0.455,
+      "max": 0.588
+    },
+    "earnings": {
+      "mean": 0.327,
+      "min": 0.219,
+      "max": 0.455
+    },
+    "insider_trade": {
+      "mean": 0.545,
+      "min": 0.412,
+      "max": 0.645
+    },
+    "facility": {
+      "mean": 0.511,
+      "min": 0.375,
+      "max": 0.6
+    },
+    "macro_series": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    }
+  },
+  "level_mix": {
+    "notable": 0.658,
+    "high": 0.246,
+    "low": 0.083,
+    "critical": 0.013
+  },
+  "latency_ms_222_alerts": {
+    "mean": 5.788,
+    "min": 4.544,
+    "max": 9.557
+  },
+  "latency_ms_by_size": {
+    "211 alerts": 4,
+    "560 alerts": 13,
+    "1295 alerts": 36
+  }
+}
