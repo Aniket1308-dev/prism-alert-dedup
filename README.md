@@ -92,7 +92,7 @@ Endpoints: `POST /v1/dedup`, `GET /v1/demo`, `GET /health`, `GET /metrics` (Prom
   time-window lookup or an index.
 - Metrics are in-process counters; no authentication, rate limiting, persistence or queue.
 - The Docker image builds, runs and passes its health check (tested with Docker Desktop on
-  Windows). The GitHub Actions workflow has not been run until the repo's first CI run.
+  Windows), and the GitHub Actions workflow passes on `main`.
 
 ## 7. What I would do before production use
 
